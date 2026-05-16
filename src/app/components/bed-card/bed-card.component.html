@@ -1,0 +1,73 @@
+<div class="bed-card" [class]="'alert-' + serum.alertStatus">
+
+      <!-- Header -->
+      <div class="bed-header">
+        <div>
+          <span class="bed-id">YATAK {{ serum.bedId }}</span>
+        </div>
+        <span class="alert-badge" [class]="'badge-' + serum.alertStatus">
+          {{ serum.alertStatus | alertLabel }}
+        </span>
+      </div>
+
+      <!-- Gauge -->
+      <div class="gauge-wrap">
+        <div class="gauge-labels">
+          <span class="gauge-title">Doluluk</span>
+          <span class="gauge-pct" [style.color]="serum.alertStatus | alertColor">
+            {{ serum.fillPercentage | number:'1.0-0' }}%
+          </span>
+        </div>
+        <div class="gauge-track">
+          <div class="gauge-fill"
+            [style.width.%]="serum.fillPercentage"
+            [style.background]="serum.alertStatus | alertColor">
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrics grid -->
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-label">Ağırlık</div>
+          <div class="metric-value" [style.color]="serum.alertStatus | alertColor">
+            {{ serum.weight | number:'1.1-1' }}<span class="unit">g</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Kalan Süre</div>
+          <div class="metric-value purple">
+            {{ serum.estimatedMinutesLeft | minutesToDisplay }}
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Hız</div>
+          <div class="metric-value blue">
+            {{ serum.consumptionRatePerMinute | number:'1.1-1' }}<span class="unit">g/dk</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Max</div>
+          <div class="metric-value muted">
+            {{ 1000 | number:'1.0-0' }}<span class="unit">g</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status pills -->
+      <div class="status-row">
+        <div class="pill" [class.active-green]="serum.flowExists" [class.inactive-red]="!serum.flowExists">
+          <span class="dot"></span>
+          {{ serum.flowExists ? 'Akış Var' : 'Akış Yok' }}
+        </div>
+        <div class="pill" [class.active-blue]="serum.chamberFull" [class.inactive-muted]="!serum.chamberFull">
+          <span class="dot"></span>
+          {{ serum.chamberFull ? 'Hazne Dolu' : 'Hazne Boş' }}
+        </div>
+      </div>
+
+      <!-- Footer: tarih -->
+      <div class="last-update">
+        Son güncelleme: {{ serum.receivedDate | date:'HH:mm:ss' }}
+      </div>
+    </div>

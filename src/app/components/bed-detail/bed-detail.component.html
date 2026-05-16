@@ -1,0 +1,151 @@
+<div class="detail-page">
+
+      <!-- Back -->
+      <div class="back-row">
+        <a routerLink="/" class="back-btn">← Dashboard'a Dön</a>
+        <span class="bed-label">YATAK {{ bedId() }}</span>
+      </div>
+
+      @if (serum(); as s) {
+
+        <!-- Header -->
+        <div class="detail-header">
+          <div>
+            <h1 class="detail-title">Yatak {{ s.bedId }}</h1>
+            <div class="detail-sub">Son güncelleme: {{ s.receivedDate | date:'dd.MM.yyyy HH:mm:ss' }}</div>
+          </div>
+          <span class="alert-badge-lg" [class]="'badge-' + s.alertStatus">
+            {{ s.alertStatus | alertLabel }}
+          </span>
+        </div>
+
+        <!-- Big gauge -->
+        <div class="big-gauge-card">
+          <div class="gauge-top">
+            <span class="gauge-label">Serum Doluluk</span>
+            <span class="gauge-value" [style.color]="s.alertStatus | alertColor">
+              {{ s.fillPercentage | number:'1.1-1' }}%
+            </span>
+          </div>
+          <div class="gauge-track-lg">
+            <div class="gauge-fill-lg"
+              [style.width.%]="s.fillPercentage"
+              [style.background]="s.alertStatus | alertColor">
+              <span class="gauge-weight-label">
+                {{ s.weight | number:'1.1-1' }}g / {{ 1000 | number:'1.0-0' }}g
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics 2x3 -->
+        <div class="metrics-grid-lg">
+          <div class="metric-card">
+            <div class="mc-label">Anlık Ağırlık</div>
+            <div class="mc-value" [style.color]="s.alertStatus | alertColor">
+              {{ s.weight | number:'1.2-2' }}<span class="mc-unit">g</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="mc-label">Kalan Süre</div>
+            <div class="mc-value purple">{{ s.estimatedMinutesLeft | minutesToDisplay }}</div>
+          </div>
+          <div class="metric-card">
+            <div class="mc-label">Tüketim Hızı</div>
+            <div class="mc-value blue">
+              {{ s.consumptionRatePerMinute | number:'1.2-2' }}<span class="mc-unit">g/dk</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="mc-label">Akış Durumu</div>
+            <div class="mc-value" [style.color]="s.flowExists ? '#3fb950' : '#f85149'">
+              {{ s.flowExists ? 'Akış Var' : 'Akış Yok' }}
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="mc-label">Hazne</div>
+            <div class="mc-value" [style.color]="s.chamberFull ? '#58a6ff' : '#8b949e'">
+              {{ s.chamberFull ? 'Dolu' : 'Boş' }}
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="mc-label">Son Akış</div>
+            <div class="mc-value muted" style="font-size:14px">
+              {{ s.lastFlowDate ? (s.lastFlowDate | date:'HH:mm:ss') : '—' }}
+            </div>
+          </div>
+        </div>
+
+        <!-- History chart (SVG sparkline) -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <span class="chart-title">Ağırlık Geçmişi</span>
+            <span class="chart-count">Son {{ history().length }} ölçüm</span>
+          </div>
+          <div class="chart-wrap">
+            @if (history().length > 1) {
+              <svg [attr.viewBox]="'0 0 600 120'" preserveAspectRatio="none" class="chart-svg">
+                <!-- Grid lines -->
+                <line x1="0" y1="30" x2="600" y2="30" stroke="#21262d" stroke-width="1"/>
+                <line x1="0" y1="60" x2="600" y2="60" stroke="#21262d" stroke-width="1"/>
+                <line x1="0" y1="90" x2="600" y2="90" stroke="#21262d" stroke-width="1"/>
+                <!-- Area fill -->
+                <polygon [attr.points]="areaPath()" fill="rgba(88,166,255,0.08)"/>
+                <!-- Line -->
+                <polyline [attr.points]="linePath()" fill="none" stroke="#58a6ff"
+                  stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                <!-- Dots -->
+                @for (pt of chartPoints(); track $index) {
+                  <circle [attr.cx]="pt.x" [attr.cy]="pt.y" r="3"
+                    fill="#58a6ff" opacity=".8"/>
+                }
+              </svg>
+              <!-- Y labels -->
+              <div class="y-labels">
+                <span>{{ chartMax() | number:'1.0-0' }}g</span>
+                <span>{{ ((chartMax() + chartMin()) / 2) | number:'1.0-0' }}g</span>
+                <span>{{ chartMin() | number:'1.0-0' }}g</span>
+              </div>
+            } @else {
+              <div class="chart-empty">Grafik için en az 2 ölçüm gerekiyor.</div>
+            }
+          </div>
+        </div>
+
+        <!-- History table -->
+        <div class="history-card">
+          <div class="chart-header">
+            <span class="chart-title">Ölçüm Geçmişi</span>
+            <button class="clear-btn" (click)="clearHistory()">Temizle</button>
+          </div>
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Zaman</th>
+                <th>Ağırlık</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (entry of history(); track $index) {
+                <tr>
+                  <td class="mono">{{ entry.time | date:'HH:mm:ss' }}</td>
+                  <td class="mono">{{ entry.weight | number:'1.1-1' }}g</td>
+                  <td>
+                    <span class="status-chip" [class]="'chip-' + entry.alertStatus">
+                      {{ entry.alertStatus | alertLabel }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+      } @else {
+        <div class="not-found">
+          <div>Yatak bulunamadı.</div>
+          <a routerLink="/" class="back-btn">← Geri Dön</a>
+        </div>
+      }
+    </div>

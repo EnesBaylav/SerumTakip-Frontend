@@ -1,0 +1,73 @@
+.bell-wrap { position: relative; }
+
+    .bell-btn {
+      background: #1c2333; border: 1px solid #30363d;
+      border-radius: 8px; padding: 6px 12px;
+      color: #e6edf3; cursor: pointer; font-size: 16px;
+      position: relative; transition: border-color .15s;
+    }
+    .bell-btn:hover { border-color: #58a6ff; }
+
+    .badge {
+      position: absolute; top: -6px; right: -6px;
+      background: #f85149; color: #fff;
+      font-size: 10px; font-weight: 700;
+      min-width: 18px; height: 18px;
+      border-radius: 9px; display: flex;
+      align-items: center; justify-content: center;
+      padding: 0 4px; font-family: monospace;
+    }
+
+    .panel {
+      position: absolute; top: calc(100% + 8px); right: 0;
+      width: 340px; max-height: 480px;
+      background: #161b22; border: 1px solid #30363d;
+      border-radius: 12px; z-index: 1000;
+      display: flex; flex-direction: column;
+      box-shadow: 0 8px 32px rgba(0,0,0,.5);
+      animation: fadeDown .2s ease;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid #30363d;
+    }
+    .panel-title { font-weight: 700; font-size: 14px; }
+    .panel-actions { display: flex; gap: 8px; }
+    .act-btn {
+      font-size: 11px; padding: 3px 8px;
+      background: #1c2333; border: 1px solid #30363d;
+      border-radius: 6px; color: #8b949e; cursor: pointer;
+    }
+    .act-btn:hover { color: #e6edf3; }
+    .act-btn.red:hover { color: #f85149; border-color: #f85149; }
+
+    .panel-list { overflow-y: auto; flex: 1; }
+
+    .notif-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 16px; border-bottom: 1px solid #21262d;
+      cursor: pointer; transition: background .15s; position: relative;
+    }
+    .notif-item:hover { background: #1c2333; }
+    .notif-item.unread { background: rgba(88,166,255,.04); }
+
+    .notif-item.status-SERUM_BITTI   { border-left: 3px solid #f85149; }
+    .notif-item.status-TIKANIKLIK_VAR{ border-left: 3px solid #d29922; }
+    .notif-item.status-NORMAL        { border-left: 3px solid #3fb950; }
+
+    .notif-icon { font-size: 18px; margin-top: 1px; }
+    .notif-body { flex: 1; }
+    .notif-msg  { font-size: 12px; line-height: 1.4; color: #e6edf3; }
+    .notif-time { font-size: 10px; color: #484f58; font-family: monospace; margin-top: 4px; }
+
+    .unread-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #58a6ff; margin-top: 4px; flex-shrink: 0;
+    }
+
+    .empty { padding: 32px; text-align: center; color: #484f58; font-size: 13px; }

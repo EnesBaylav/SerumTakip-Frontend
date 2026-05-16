@@ -1,0 +1,15 @@
+<div class="toast-stack">
+      @for (toast of toasts(); track toast.id) {
+        @if (toast.visible) {
+          <div class="toast" [class]="'toast-' + toast.alertStatus" (click)="dismiss(toast.id)">
+            <div class="toast-icon">{{ iconOf(toast.alertStatus) }}</div>
+            <div class="toast-body">
+              <div class="toast-title">{{ titleOf(toast.alertStatus) }}</div>
+              <div class="toast-msg">{{ toast.message }}</div>
+              <div class="toast-time">{{ toast.timestamp | date:'HH:mm:ss' }}</div>
+            </div>
+            <button class="toast-close" (click)="dismiss(toast.id)">✕</button>
+          </div>
+        }
+      }
+    </div>

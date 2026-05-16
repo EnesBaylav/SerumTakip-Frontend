@@ -1,0 +1,66 @@
+<div class="pagination-bar">
+
+      <!-- Sol: kayıt bilgisi -->
+      <div class="page-info">
+        @if (svc.isLoading()) {
+          <span class="loading-text">Yükleniyor...</span>
+        } @else {
+          <span class="range">{{ svc.pageRangeDisplay() }}</span>
+          <span class="total">toplam {{ svc.totalCount() }} yatak</span>
+        }
+      </div>
+
+      <!-- Orta: sayfa navigasyonu -->
+      <div class="page-nav">
+        <!-- İlk sayfa -->
+        <button class="nav-btn" [disabled]="!svc.hasPrevious() || svc.isLoading()"
+          (click)="svc.firstPage()" title="İlk sayfa">
+          ««
+        </button>
+
+        <!-- Önceki -->
+        <button class="nav-btn" [disabled]="!svc.hasPrevious() || svc.isLoading()"
+          (click)="svc.prevPage()" title="Önceki sayfa">
+          ‹
+        </button>
+
+        <!-- Sayfa numaraları -->
+        @for (page of pageNumbers(); track page) {
+          @if (page === -1) {
+            <span class="ellipsis">…</span>
+          } @else {
+            <button class="page-btn"
+              [class.active]="page === svc.pageIndex()"
+              [disabled]="svc.isLoading()"
+              (click)="svc.goToPage(page)">
+              {{ page + 1 }}
+            </button>
+          }
+        }
+
+        <!-- Sonraki -->
+        <button class="nav-btn" [disabled]="!svc.hasNext() || svc.isLoading()"
+          (click)="svc.nextPage()" title="Sonraki sayfa">
+          ›
+        </button>
+
+        <!-- Son sayfa -->
+        <button class="nav-btn" [disabled]="!svc.hasNext() || svc.isLoading()"
+          (click)="svc.lastPage()" title="Son sayfa">
+          »»
+        </button>
+      </div>
+
+      <!-- Sağ: sayfa boyutu seçici -->
+      <div class="page-size">
+        <span class="size-label">Sayfa başına:</span>
+        <select class="size-select" [value]="svc.pageSize()"
+          (change)="onSizeChange($event)" [disabled]="svc.isLoading()">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+
+    </div>

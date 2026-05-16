@@ -1,0 +1,65 @@
+.pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      margin-top: 16px;
+    }
+
+    /* Sol */
+    .page-info { display: flex; align-items: center; gap: 8px; min-width: 140px; }
+    .range     { font-size: 13px; font-family: monospace; color: #e6edf3; font-weight: 600; }
+    .total     { font-size: 11px; color: #8b949e; font-family: monospace; }
+    .loading-text { font-size: 12px; color: #8b949e; font-family: monospace; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .4; } }
+
+    /* Orta */
+    .page-nav { display: flex; align-items: center; gap: 4px; }
+
+    .nav-btn, .page-btn {
+      min-width: 34px; height: 34px;
+      background: #1c2333; border: 1px solid #30363d;
+      border-radius: 6px; color: #8b949e;
+      font-size: 13px; font-family: monospace;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: border-color .15s, color .15s, background .15s;
+      padding: 0 6px;
+    }
+    .nav-btn:hover:not(:disabled),
+    .page-btn:hover:not(:disabled) {
+      border-color: #58a6ff; color: #58a6ff;
+    }
+    .nav-btn:disabled, .page-btn:disabled {
+      opacity: .35; cursor: not-allowed;
+    }
+    .page-btn.active {
+      background: #58a6ff; border-color: #58a6ff;
+      color: #0d1117; font-weight: 700; cursor: default;
+    }
+    .ellipsis {
+      color: #484f58; font-size: 14px;
+      padding: 0 4px; line-height: 34px;
+    }
+
+    /* Sağ */
+    .page-size  { display: flex; align-items: center; gap: 8px; }
+    .size-label { font-size: 11px; color: #8b949e; font-family: monospace; }
+    .size-select {
+      background: #1c2333; border: 1px solid #30363d;
+      border-radius: 6px; color: #e6edf3;
+      font-size: 12px; font-family: monospace;
+      padding: 5px 8px; cursor: pointer;
+      outline: none;
+    }
+    .size-select:hover  { border-color: #58a6ff; }
+    .size-select:disabled { opacity: .4; cursor: not-allowed; }
+
+    @media (max-width: 640px) {
+      .pagination-bar { justify-content: center; }
+      .page-info, .page-size { width: 100%; justify-content: center; }
+    }

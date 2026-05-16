@@ -1,0 +1,7 @@
+# GitHub'a tüm HTML ve CSS dosyalarını dil istatistiklerinden muaf tutmasını söyleyelim
+*.html linguist-detectable=false
+*.css linguist-detectable=false
+*.scss linguist-detectable=false
+
+# TypeScript dosyalarını projenin ana dili olarak öne çıkaralım
+*.ts linguist-detectable=true
